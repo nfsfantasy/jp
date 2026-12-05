@@ -210,6 +210,8 @@ body::before{display:none!important}
 .bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bar::-webkit-scrollbar{display:none}
 .bar>*{flex:none}
+
+@media (max-width:640px){.tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto;min-width:62px}}
 </style>
 </head>
 <body>
@@ -396,6 +398,6 @@ function paintDist(){document.querySelectorAll('.planner').forEach(pl=>{const ho
 paintDist();
 </script>
 
-<nav class="tabs" aria-label="หน้า"><a href="index.html"><span class="i" aria-hidden="true">🍜</span>ร้าน</a><a href="days.html" aria-current="page"><span class="i" aria-hidden="true">🗓</span>แผน</a><a href="train.html"><span class="i" aria-hidden="true">🚃</span>รถไฟ</a><a href="info.html"><span class="i" aria-hidden="true">🧳</span>ข้อมูล</a><a href="expenses.html"><span class="i" aria-hidden="true">💴</span>ค่าใช้จ่าย</a><a href="packing.html"><span class="i" aria-hidden="true">✅</span>เตรียมของ</a></nav>
+<nav class="tabs" aria-label="หน้า"><a href="index.html"><span class="i" aria-hidden="true">🍜</span>ร้าน</a><a href="days.html" aria-current="page"><span class="i" aria-hidden="true">🗓</span>แผน</a><a href="train.html"><span class="i" aria-hidden="true">🚃</span>รถไฟ</a><a href="info.html"><span class="i" aria-hidden="true">🧳</span>ข้อมูล</a><a href="expenses.html"><span class="i" aria-hidden="true">💴</span>ค่าใช้จ่าย</a><a href="packing.html"><span class="i" aria-hidden="true">✅</span>เตรียมของ</a><a href="nihongo.html"><span class="i" aria-hidden="true">🗣</span>ภาษา</a><a href="next.html"><span class="i" aria-hidden="true">🗾</span>ทริปหน้า</a></nav><script>(function(){var t=document.querySelector('.tabs'),a=t&&t.querySelector('a[aria-current]');if(t&&a&&t.scrollWidth>t.clientWidth)t.scrollLeft=a.offsetLeft-(t.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
 </html>

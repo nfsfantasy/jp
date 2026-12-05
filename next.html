@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Noto+Serif+JP:wght@700&display=swap"><title>แผนเที่ยวญี่ปุ่น 2027</title>
+<style>
+/* Japan 2027 ideas: one card per Thai long weekend, with a day strip (holiday / weekend / leave). */
+:root{--bg:#eef1f4;--card:#fff;--fg:#17222e;--muted:#5b6876;--line:#d9dfe6;--ikura:#e2571f;--ikura-soft:#fde6db;
+--hol:#c8372d;--hol-soft:#f9e0dc;--wk:#1f3a5f;--wk-soft:#dfe7f2;--lv:#7a5600;--lv-soft:#f8ecd0;--ok:#2f6b43;--ok-soft:#e1f0e5;
+--f-body:"IBM Plex Sans Thai",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151c;--card:#18212b;--fg:#e5ebf1;--muted:#9aa7b4;--line:#2a3542;--ikura:#ff7a3d;--ikura-soft:#3a2117;
+--hol:#ff8a78;--hol-soft:#3a1f1a;--wk:#9cc0ee;--wk-soft:#18273b;--lv:#f2bf3a;--lv-soft:#3a3016;--ok:#7cc495;--ok-soft:#1b2e22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f151c;--card:#18212b;--fg:#e5ebf1;--muted:#9aa7b4;--line:#2a3542;--ikura:#ff7a3d;--ikura-soft:#3a2117;
+--hol:#ff8a78;--hol-soft:#3a1f1a;--wk:#9cc0ee;--wk-soft:#18273b;--lv:#f2bf3a;--lv-soft:#3a3016;--ok:#7cc495;--ok-soft:#1b2e22;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.65;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header h1{font-size:clamp(26px,5vw,36px);line-height:1.2;margin:0 0 6px;font-weight:700}
+header h1 span{color:var(--ikura)}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-top:16px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 14px;text-decoration:none;white-space:nowrap}
+.sec{scroll-margin-top:72px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:16px;padding:16px 20px}
+.sec h2{margin:0 0 4px;font-size:19px;line-height:1.35}
+.sec h3{margin:14px 0 6px;font-size:15px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.b{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--wk-soft);color:var(--wk)}
+.b.lv{background:var(--lv-soft);color:var(--lv)} .b.top{background:var(--ikura-soft);color:var(--ikura)} .b.ok{background:var(--ok-soft);color:var(--ok)}
+.strip{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.d{position:relative;width:38px;text-align:center;border-radius:8px;padding:3px 0;font-weight:700;font-size:15px;line-height:1.15}
+.d i{display:block;font-style:normal;font-weight:500;font-size:11px}
+.d.h{background:var(--hol-soft);color:var(--hol)} .d.w{background:var(--wk-soft);color:var(--wk)} .d.l{background:var(--lv-soft);color:var(--lv);outline:2px dashed var(--lv);outline-offset:-2px}
+.d.jp::after{content:"";position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--ikura)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+ul{margin:0;padding-left:20px;display:grid;gap:5px}
+.route{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.warn li{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+footer a,.sec a{color:var(--ikura)}
+a:focus-visible{outline:2px solid var(--ikura);outline-offset:2px}
+@media (max-width:560px){.sec{padding:14px}th,td{padding:6px 5px}.strip{gap:3px}.d{width:31px;font-size:14px}.d i{font-size:10px}}
+</style>
+<style>
+/* Shared Japan theme layered over every page: washi paper, sumi ink, ai indigo, shu vermilion. CSS only, no images. */
+:root{
+  --bg:#f5efe3; --card:#fffdf8; --fg:#1d232b; --muted:#6a6357; --line:#e4d9c6;
+  --ikura:#c8372d; --ikura-soft:#f7e1d9; --ai:#1f3a5f; --ai-2:#2b4c76; --kin:#e9c27a;
+  --gold:#c99416; --gold-soft:#f8ecd0; --gold-ink:#7a5600;
+  --shadow:0 1px 2px rgba(31,40,52,.05),0 10px 28px -14px rgba(31,58,95,.28);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10141a; --card:#19202a; --fg:#ece6da; --muted:#a59d8e; --line:#2a3441;
+  --ikura:#ff6f5a; --ikura-soft:#3a1f1a; --ai:#16263d; --ai-2:#1f3554; --kin:#f0cd8a;
+  --gold:#f2bf3a; --gold-soft:#3a3016; --gold-ink:#f2bf3a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141a; --card:#19202a; --fg:#ece6da; --muted:#a59d8e; --line:#2a3441;
+  --ikura:#ff6f5a; --ikura-soft:#3a1f1a; --ai:#16263d; --ai-2:#1f3554; --kin:#f0cd8a;
+  --gold:#f2bf3a; --gold-soft:#3a3016; --gold-ink:#f2bf3a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -14px rgba(0,0,0,.6); color-scheme:dark}
+
+body{background:var(--bg);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+body::before{display:none!important}
+
+/* Hero: indigo band with a seigaiha wave pattern and a vermilion seal. */
+.wrap>header,.wrap>.hero{position:relative;overflow:hidden;color:#fff;border-radius:0 0 22px 22px;
+  margin:-24px max(-16px,calc(-1 * env(safe-area-inset-left,0px) - 16px)) 18px;padding:28px 20px 22px;
+  background-color:var(--ai);
+  background-image:
+    linear-gradient(180deg,rgba(15,28,46,.15),rgba(15,28,46,.55)),
+    radial-gradient(circle at 100% 150%,var(--ai) 24%,var(--ai-2) 24% 28%,var(--ai) 28% 36%,var(--ai-2) 36% 40%,transparent 40%),
+    radial-gradient(circle at 0 150%,var(--ai) 24%,var(--ai-2) 24% 28%,var(--ai) 28% 36%,var(--ai-2) 36% 40%,transparent 40%),
+    radial-gradient(circle at 50% 100%,var(--ai-2) 10%,var(--ai) 10% 23%,var(--ai-2) 23% 30%,var(--ai) 30% 43%,var(--ai-2) 43% 50%,var(--ai) 50% 63%,var(--ai-2) 63% 71%,transparent 71%),
+    radial-gradient(circle at 100% 50%,var(--ai-2) 5%,var(--ai) 5% 15%,var(--ai-2) 15% 20%,var(--ai) 20% 29%,var(--ai-2) 29% 34%,var(--ai) 34% 44%,var(--ai-2) 44% 49%,transparent 49%),
+    radial-gradient(circle at 0 50%,var(--ai-2) 5%,var(--ai) 5% 15%,var(--ai-2) 15% 20%,var(--ai) 20% 29%,var(--ai-2) 29% 34%,var(--ai) 34% 44%,var(--ai-2) 44% 49%,transparent 49%);
+  background-size:auto,64px 32px,64px 32px,64px 32px,64px 32px,64px 32px}
+@media (min-width:760px){.wrap>header,.wrap>.hero{margin-left:0;margin-right:0;border-radius:22px;margin-top:-8px}}
+.wrap>header::after,.wrap>.hero::after{content:"旅";position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:var(--ikura);color:#fff;font:700 22px/1 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  box-shadow:0 0 0 3px rgba(255,255,255,.18);transform:rotate(-8deg)}
+.wrap>header h1,.wrap>.hero h1{color:#fff;margin:0 56px 8px 0;font-size:clamp(25px,6.6vw,34px);line-height:1.2;letter-spacing:-.01em}
+.wrap>header h1 span,.wrap>.hero h1 span{color:var(--kin);display:block}
+.wrap>header p,.wrap>.hero p{color:rgba(255,255,255,.86)!important;margin-bottom:0}
+.wrap>header .legend{margin-top:14px}
+.wrap>header .legend .tag{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.wrap>header a{color:#fff}
+.navl{display:none!important}
+
+/* Cards and sections */
+.card,.day,.sec,.tired{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.sec h2,.card h2,.dh h2{letter-spacing:-.01em}
+:root:not([data-theme="dark"]) .sec h2,:root:not([data-theme="dark"]) .card h2{color:var(--ai)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sec h2,:root:not([data-theme="light"]) .card h2{color:var(--fg)}}
+.sub{color:var(--muted)}
+
+/* Sticky filter / jump bars get a frosted washi backdrop */
+.bar{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chip{border-radius:999px}
+.chip[aria-pressed="true"],.chip.on{background:var(--ikura);border-color:var(--ikura);color:#fff}
+.btn{border-radius:12px}
+
+/* Bottom tab bar shared by all pages */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;
+  background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs a{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;
+  text-decoration:none;color:var(--muted);font:600 11.5px/1.2 var(--f-body,system-ui)}
+.tabs a .i{font-size:20px;line-height:1.1}
+.tabs a[aria-current="page"]{color:var(--ikura);background:var(--ikura-soft)}
+.tabs a:focus-visible{outline:2px solid var(--ikura);outline-offset:1px}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media print{.tabs{display:none}body{padding-bottom:0}}
+.wrap>header .links{margin-top:14px}
+.wrap>header .daylink{box-shadow:none}
+.wrap>header .daylink.alt{background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.32)}
+/* One swipeable row of filter chips instead of a tall sticky block on phones */
+.bar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bar::-webkit-scrollbar{display:none}
+.bar>*{flex:none}
+
+@media (max-width:640px){.tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto;min-width:62px}}
+</style>
+</head>
+<body>
+
+<div class="wrap"><header>
+<h1>แผนเที่ยวญี่ปุ่น <span>2027</span></h1>
+<p>จับคู่วันหยุดยาวของไทยปี 2570 กับช่วงที่ญี่ปุ่นสวยที่สุดในแต่ละที่ บวกวันลาที่ต้องใช้ ใช้ดูตอนวางแผนว่าจะไปช่วงไหนดี ⭐ คือช่วงที่แนะนำ</p>
+</header>
+<nav class="bar" aria-label="ช่วงเวลา"><a class="chip" href="#combo">สรุปแผนทั้งปี</a><a class="chip" href="#feb">20–28 ก.พ.</a><a class="chip" href="#apr1">3–11 เม.ย.</a><a class="chip" href="#apr2">⭐ 10–18 เม.ย.</a><a class="chip" href="#jun">3–6 มิ.ย.</a><a class="chip" href="#jul">⭐ 17–25 ก.ค.</a><a class="chip" href="#oct1">⭐ 9–17 ต.ค.</a><a class="chip" href="#oct2">23–31 ต.ค.</a><a class="chip" href="#dec">4–12 ธ.ค.</a><a class="chip" href="#avoid">ช่วงที่ควรเลี่ยง</a><a class="chip" href="#src">ที่มาข้อมูล</a></nav>
+<section class="sec" id="combo"><h2>🗓 เลือกแผนทั้งปี</h2>
+<p class="sub">ลองดูว่าอยากใช้วันลากี่วัน แล้วเลือกชุดที่เข้ากับตัวเอง</p>
+<table><thead><tr><th>ชุด</th><th>ไปช่วงไหน</th><th>ลา</th><th>อยู่ญี่ปุ่นรวม</th></tr></thead><tbody><tr><td><b>🍣 สายของกิน + ธรรมชาติ (แนะนำ)</b></td><td>ก.ค. ลาเวนเดอร์ + ต.ค. ใบไม้แดงอิคุระ</td><td>8 วัน</td><td>18 วัน</td></tr><tr><td><b>💸 ประหยัดวันลา</b></td><td>สงกรานต์ + มิ.ย. อุนิ + ธ.ค. คิวชู</td><td>6 วัน</td><td>22 วัน</td></tr><tr><td><b>🗾 ครบ 4 ฤดู</b></td><td>ก.พ. หิมะ + สงกรานต์ + ก.ค. + ต.ค.</td><td>14 วัน</td><td>36 วัน</td></tr></tbody></table>
+<div class="legend"><span style="--c:var(--hol-soft)">วันหยุดไทย</span><span style="--c:var(--wk-soft)">เสาร์-อาทิตย์</span><span style="--c:var(--lv-soft)">ลางาน</span><span style="--c:var(--ikura)">จุดส้ม = วันหยุดญี่ปุ่น</span></div>
+<p class="note">วันหยุดไทยใช้ตาม<b>ประกาศ ธปท. วันหยุดสถาบันการเงิน 2570</b> (เอกชนส่วนใหญ่ใช้ใกล้เคียงกัน) ปฏิทินบริษัทจริงอาจต่างไปบ้าง เช็กกับ HR ก่อนจองตั๋ว</p></section>
+<section class="sec" id="feb"><h2>20–28 ก.พ. · ❄️ หิมะ · ปู · ล่องเรือตัดน้ำแข็ง</h2>
+<p class="sub">📍 ฮอกไกโด: ซัปโปโร · โอตารุ · อาบาชิริ · โนโบริเบตสึ</p><div class="badges"><span class="b">9 วัน</span><span class="b lv">ลา 4 วัน</span><span class="b ok">−8 ถึง 0°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>20</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>21</span><span class="d h" title="ชดเชยมาฆบูชา"><i>จ</i>22</span><span class="d l jp" title="ลางาน"><i>อ</i>23</span><span class="d l" title="ลางาน"><i>พ</i>24</span><span class="d l" title="ลางาน"><i>พฤ</i>25</span><span class="d l" title="ลางาน"><i>ศ</i>26</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>27</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>28</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li>หิมะขาวทั้งเมือง เล่นหิมะ แช่ออนเซ็นกลางหิมะ (โนโบริเบตสึ / โจซังเคย์)</li><li><b>ปูยักษ์ ปูขน หอยนางรม</b> อร่อยสุดของปี ตลาดเช้าซัปโปโร (二条市場) กับโอตารุ</li><li>ล่องเรือตัดน้ำแข็ง <b>Aurora ที่อาบาชิริ</b> เรือวิ่ง ม.ค.–ปลาย มี.ค. น้ำแข็งลอยมักมาช่วงปลาย ม.ค.–มี.ค.</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">ซัปโปโร 3 คืน (ตลาด, ทานุกิโคจิ, เบียร์) → โอตารุ 1 วัน → บินในประเทศไปเมมันเบ็ตสึ / รถไฟไปอาบาชิริ 2 คืน (เรือ Aurora) → กลับซัปโปโร แวะโนโบริเบตสึออนเซ็น 1 คืน</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>เทศกาลหิมะซัปโปโรจัด<b>ต้น ก.พ.</b> ช่วงนี้จบแล้ว ถ้าอยากดูต้องลาไปต้น ก.พ. เอง</li><li>น้ำแข็งลอยแต่ละปีไม่แน่นอน บางวันไม่มี เรือจะพาวิ่งชมทะเลแทน</li><li>23 ก.พ. วันเกิดจักรพรรดิ (วันหยุดญี่ปุ่น) คนเพิ่มขึ้นนิดหน่อย</li></ul></section>
+<section class="sec" id="apr1"><h2>3–11 เม.ย. · 🌸 ซากุระ · วัดเก่า</h2>
+<p class="sub">📍 เกียวโต · โอซาก้า · นารา</p><div class="badges"><span class="b">9 วัน</span><span class="b lv">ลา 4 วัน</span><span class="b ok">8–19°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>3</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>4</span><span class="d l" title="ลางาน"><i>จ</i>5</span><span class="d h" title="วันจักรี"><i>อ</i>6</span><span class="d l" title="ลางาน"><i>พ</i>7</span><span class="d l" title="ลางาน"><i>พฤ</i>8</span><span class="d l" title="ลางาน"><i>ศ</i>9</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>10</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>11</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li>ปกติซากุระเกียวโต<b>บานเต็มที่ราวต้น เม.ย.</b> ทางเดินนักปราชญ์ คลองชิราคาวะ อาราชิยามะ</li><li>โอซาก้ากินของริมทาง (โดทงโบริ, ตลาดคุโรมง) · นาราให้อาหารกวาง</li><li>เดินทาง 3 เมืองง่าย ใช้ JR / Hankyu / Keihan ไม่ถึงชั่วโมง</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">บินเข้าคันไซ (KIX) → เกียวโต 4 คืน (ไปวัดตั้งแต่เช้าก่อนคนเยอะ) → นารา 1 วัน → โอซาก้า 3 คืน → บินกลับ KIX</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>วันซากุระบานเปลี่ยนทุกปี พยากรณ์ออกราว ก.พ.–มี.ค. ปีที่บานเร็วอาจโรยก่อน 3 เม.ย.</li><li>ช่วงซากุระที่พักเกียวโตแพงและเต็มเร็ว ควรจองล่วงหน้า 4–6 เดือน</li></ul></section>
+<section class="sec" id="apr2"><h2>10–18 เม.ย. · 🏔️ กำแพงหิมะ 10+ เมตร · หมู่บ้านโบราณ</h2>
+<p class="sub">📍 โทยามะ (Tateyama Kurobe Alpine Route) · ทาคายามะ · ชิราคาวาโกะ · คานาซาวะ</p><div class="badges"><span class="b top">⭐ แนะนำ</span><span class="b">9 วัน</span><span class="b lv">ลา 2 วัน</span><span class="b ok">5–15°C (บนภูเขา 0°C)</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>10</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>11</span><span class="d l" title="ลางาน"><i>จ</i>12</span><span class="d h" title="สงกรานต์"><i>อ</i>13</span><span class="d h" title="สงกรานต์"><i>พ</i>14</span><span class="d h" title="สงกรานต์"><i>พฤ</i>15</span><span class="d l" title="ลางาน"><i>ศ</i>16</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>17</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>18</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li><b>ลาแค่ 2 วันได้ 9 วัน</b> คุ้มวันลาที่สุดของปี (สงกรานต์ 13–15 + วันจักรี)</li><li>เดินระหว่าง<b>กำแพงหิมะ Yuki-no-Otani</b> ปี 2026 เปิดเส้นทางวันที่ 15 เม.ย. กำแพงสูงราว 12 เมตร</li><li>ทาคายามะเมืองเก่า (เนื้อฮิดะ) · ชิราคาวาโกะบ้านหลังคาฟาง · คานาซาวะ ตลาดโอมิโจ ซูชิ</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">บินเข้านาโกย่า (NGO) → ทาคายามะ 2 คืน → ชิราคาวาโกะ → คานาซาวะ 2 คืน → <b>โทยามะ ข้าม Alpine Route ช่วง 15–17 เม.ย.</b> → นากาโนะ → ชินคันเซ็นเข้าโตเกียว → บินกลับ</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>วันเปิด Alpine Route ปี 2027 ยังไม่ประกาศ ปีก่อนเปิด 15 เม.ย. จัดวันขึ้นภูเขาไว้ช่วงหลังของทริป</li><li><b>ตั๋วเครื่องบินช่วงสงกรานต์แพง</b> คนไทยไปญี่ปุ่นเยอะ ควรจองตั้งแต่ ต.ค.–พ.ย. ปีนี้</li><li>ทางเลือกเบากว่า: ซากุระริมทะเลสาบคาวากุจิโกะ (ปกติกลาง เม.ย.) แบบที่ไปมาแล้วแต่ได้ดอกไม้</li></ul></section>
+<section class="sec" id="jun"><h2>3–6 มิ.ย. · 🦔 อุนิสด · ทริปสั้น</h2>
+<p class="sub">📍 ฮอกไกโด: ซัปโปโร · โอตารุ · ชาโคตัน</p><div class="badges"><span class="b">4 วัน</span><span class="b lv">ลา 1 วัน</span><span class="b ok">14–22°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d h" title="วันเฉลิมฯ พระราชินี"><i>พฤ</i>3</span><span class="d l" title="ลางาน"><i>ศ</i>4</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>5</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>6</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li><b>ลา 1 วันได้ 4 วัน</b></li><li>ต้นฤดู<b>อุนิชาโคตัน</b> (ปกติ มิ.ย.–ส.ค.) ข้าวหน้าอุนิสีส้มทอง ทะเลสีฟ้า "ชาโคตันบลู"</li><li>ฮอกไกโดไม่มีฤดูฝน อากาศเย็นสบาย ตอนที่โตเกียวเริ่มฝนตก</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">บินเช้าถึงชิโตเสะ → โอตารุ 1 คืน → ชาโคตัน (รถเช่าหรือรถบัส) กินอุนิ → ซัปโปโร 2 คืน → บินกลับ</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>ฤดูจับอุนิขึ้นกับประกาศประมงแต่ละปี ร้านอาจปิดวันที่ทะเลแรง</li></ul></section>
+<section class="sec" id="jul"><h2>17–25 ก.ค. · 💜 ทุ่งลาเวนเดอร์ · อุนิ · อากาศเย็น</h2>
+<p class="sub">📍 ฮอกไกโด: ฟุราโนะ · บิเอะ · ซัปโปโร · ชาโคตัน</p><div class="badges"><span class="b top">⭐ แนะนำ</span><span class="b">9 วัน</span><span class="b lv">ลา 4 วัน</span><span class="b ok">18–26°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>17</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>18</span><span class="d h jp" title="ชดเชยอาสาฬหบูชา"><i>จ</i>19</span><span class="d l" title="ลางาน"><i>อ</i>20</span><span class="d l" title="ลางาน"><i>พ</i>21</span><span class="d l" title="ลางาน"><i>พฤ</i>22</span><span class="d l" title="ลางาน"><i>ศ</i>23</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>24</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>25</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li>ลาเวนเดอร์ฟุราโนะ<b>บานสุดกลาง–ปลาย ก.ค.</b> (Farm Tomita) ตรงช่วงนี้พอดี</li><li>ทุ่งดอกไม้สีรุ้งบิเอะ · บ่อน้ำสีฟ้า (Blue Pond) · ขับรถเที่ยวเนินเขา</li><li><b>อุนิชาโคตันฤดูเต็ม</b> · เบียร์การ์เด้นซัปโปโร · หนีร้อนจากไทยและโตเกียว</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">ซัปโปโร 2 คืน → เช่ารถ → ฟุราโนะ / บิเอะ 3 คืน → อาซาฮิกาวะ (ราเมง) → ชาโคตันกินอุนิ → โอตารุ 1 คืน → ซัปโปโร</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>17–19 ก.ค. เป็นวันหยุด 3 วันของญี่ปุ่น (วันทะเล 19 ก.ค.) ที่พักฟุราโนะเต็มเร็ว จองล่วงหน้า 3–4 เดือน</li><li>หรือเลื่อนไป <b>24 ก.ค.–1 ส.ค.</b> (ลา 4 วันเท่ากัน) คนน้อยลง แต่ลาเวนเดอร์จะเริ่มโรย</li></ul></section>
+<section class="sec" id="oct1"><h2>9–17 ต.ค. · 🍁 ใบไม้แดง · อิคุระสดฤดูใหม่</h2>
+<p class="sub">📍 ฮอกไกโด: ซัปโปโร · โจซังเคย์ · โซอุนเคียว · โอตารุ · ฮาโกดาเตะ</p><div class="badges"><span class="b top">⭐ แนะนำที่สุด</span><span class="b">9 วัน</span><span class="b lv">ลา 4 วัน</span><span class="b ok">8–18°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>9</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>10</span><span class="d l jp" title="ลางาน"><i>จ</i>11</span><span class="d l" title="ลางาน"><i>อ</i>12</span><span class="d h" title="วันนวมินทรมหาราช"><i>พ</i>13</span><span class="d l" title="ลางาน"><i>พฤ</i>14</span><span class="d l" title="ลางาน"><i>ศ</i>15</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>16</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>17</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li>ใบไม้แดง<b>โจซังเคย์ ปกติสวยสุดต้น–กลาง ต.ค.</b> (โซอุนเคียว / ไดเซ็ตสึซังเริ่มก่อนตั้งแต่ปลาย ก.ย.)</li><li><b>ฤดูแซลมอน = อิคุระสด (生いくら) ใหม่ที่สุดของปี</b> ตรงกับที่ชอบที่สุด · ตลาดเช้าฮาโกดาเตะ</li><li>อากาศเย็นสบาย เดินทั้งวันไม่เหนื่อย ไม่ต้องแต่งตัวหนามาก</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">ซัปโปโร 2 คืน → โจซังเคย์ออนเซ็น 1 คืน (ใบไม้แดง) → โอตารุ → (เลือก) โซอุนเคียว 1 คืน หรือ ฮาโกดาเตะ 2 คืน (ตลาดเช้า ข้าวหน้าอิคุระ วิวกลางคืน) → บินกลับจากซัปโปโร</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>9–11 ต.ค. เป็นวันหยุด 3 วันของญี่ปุ่น (วันกีฬา 11 ต.ค.) คนเยอะช่วงต้นทริป</li><li>ใบไม้แดงเลื่อนได้ตามอากาศ ดูพยากรณ์ ก.ย. ถ้าปีนั้นมาเร็ว เริ่มที่โซอุนเคียวก่อน</li></ul></section>
+<section class="sec" id="oct2"><h2>23–31 ต.ค. · 🍁 ใบไม้แดงป่าลึก · ออนเซ็นภูเขา</h2>
+<p class="sub">📍 โทโฮคุ: อาโอโมริ (ลำธารโออิราเสะ · ทะเลสาบโทวาดะ · ฮัคโคดะ) · ฮิโรซากิ</p><div class="badges"><span class="b">9 วัน</span><span class="b lv">ลา 4 วัน</span><span class="b ok">5–15°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>23</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>24</span><span class="d h" title="ชดเชยวันปิยมหาราช"><i>จ</i>25</span><span class="d l" title="ลางาน"><i>อ</i>26</span><span class="d l" title="ลางาน"><i>พ</i>27</span><span class="d l" title="ลางาน"><i>พฤ</i>28</span><span class="d l" title="ลางาน"><i>ศ</i>29</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>30</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>31</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li>ลำธารโออิราเสะ ทางเดินริมน้ำในป่า ใบไม้แดงปกติราวปลาย ต.ค.</li><li>ออนเซ็นในภูเขา (สุคายุ) · แอปเปิ้ลฤดูเก็บเกี่ยว · หอยเชลล์อาโอโมริ</li><li>นักท่องเที่ยวน้อยกว่าเกียวโตและฮอกไกโดมาก</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">บินเข้าโตเกียว → ชินคันเซ็นไปชินอาโอโมริ (~3 ชม.) → โทวาดะ / โออิราเสะ 2 คืน → ฮัคโคดะ → ฮิโรซากิ 1 คืน → อาโอโมริ → ชินคันเซ็นกลับโตเกียว</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>ฮัคโคดะสวยก่อน (ต้น–กลาง ต.ค.) ส่วนโออิราเสะสวยทีหลัง วันจริงขึ้นกับอากาศปีนั้น</li><li>ต้องเช่ารถหรือใช้รถบัสท่องเที่ยว ซึ่งวิ่งไม่บ่อย</li></ul></section>
+<section class="sec" id="dec"><h2>4–12 ธ.ค. · ♨️ ออนเซ็น · ราเมง · ไฟฤดูหนาว</h2>
+<p class="sub">📍 คิวชู: ฟุกุโอกะ · ยูฟุอิน · เบปปุ · (คุมาโมโตะ)</p><div class="badges"><span class="b">9 วัน</span><span class="b lv">ลา 3 วัน</span><span class="b ok">6–15°C</span></div>
+<div class="strip" aria-label="ปฏิทิน"><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>4</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>5</span><span class="d h" title="ชดเชยวันพ่อ"><i>จ</i>6</span><span class="d l" title="ลางาน"><i>อ</i>7</span><span class="d l" title="ลางาน"><i>พ</i>8</span><span class="d l" title="ลางาน"><i>พฤ</i>9</span><span class="d h" title="วันรัฐธรรมนูญ"><i>ศ</i>10</span><span class="d w" title="เสาร์-อาทิตย์"><i>ส</i>11</span><span class="d w" title="เสาร์-อาทิตย์"><i>อา</i>12</span></div>
+<h3>ทำไมช่วงนี้</h3><ul><li><b>ลา 3 วันได้ 9 วัน</b> (วันพ่อชดเชย + วันรัฐธรรมนูญ)</li><li>ฟุกุโอกะ ราเมงทงคตสึ ร้านแผงลอยยาไต โมตสึนาเบะ · ค่าใช้จ่ายถูกกว่าโตเกียว</li><li>ยูฟุอินกับเบปปุ เมืองออนเซ็น อากาศเย็นกำลังดีสำหรับแช่น้ำร้อน</li></ul>
+<h3>เส้นทางคร่าวๆ</h3><div class="route">บินเข้าฟุกุโอกะ (FUK) → ฟุกุโอกะ 3 คืน → ยูฟุอิน 1 คืน (เรียวกัง) → เบปปุ 2 คืน (นรก 7 บ่อ) → (เลือก) คุมาโมโตะ 1 คืน → ฟุกุโอกะ</div>
+<h3>ข้อควรรู้</h3><ul class="warn"><li>ต้นเดือน ธ.ค. ใบไม้แดงคิวชูเริ่มหมด เน้นออนเซ็นกับอาหารเป็นหลัก</li></ul></section>
+<section class="sec" id="avoid"><h2>⚠️ ช่วงที่ควรเลี่ยง</h2><ul><li><b>1–9 พ.ค. (ลา 3):</b> ชน<b>โกลเด้นวีก</b>ของญี่ปุ่น (29 เม.ย. และ 3–5 พ.ค.) คนแน่น ที่พักแพง ถ้าจะไปจริง ไปฮอกไกโดดูซากุระฮาโกดาเตะ / มัตสึมาเอะ และจองให้เร็ว</li><li><b>12–15 ส.ค. (ลา 1):</b> ชน<b>โอบ้ง</b> คนญี่ปุ่นกลับบ้านเกิด รถไฟเต็ม ตั๋วแพง และอากาศร้อนชื้นมากในเกาะหลัก</li><li><b>มาฆบูชาเดิม / ปีใหม่:</b> ช่วง 29 ธ.ค.–3 ม.ค. ร้านในญี่ปุ่นปิดเยอะ และตั๋วแพงที่สุดของปี</li></ul></section>
+<section class="sec" id="src"><h2>📎 ที่มาข้อมูล</h2><ul>
+<li>วันหยุดไทย: <a href="https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2569/ThaiPDF/25690175.pdf" target="_blank" rel="noopener">ประกาศธนาคารแห่งประเทศไทย ที่ 37/2569 วันหยุดสถาบันการเงิน พ.ศ. 2570</a></li>
+<li>วันหยุดญี่ปุ่น 2027: <a href="https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html" target="_blank" rel="noopener">คณะรัฐมนตรีญี่ปุ่น (内閣府) 国民の祝日</a></li>
+<li>เรือ Aurora อาบาชิริ: <a href="https://www.visit-hokkaido.jp/spot/detail_10045.html" target="_blank" rel="noopener">Visit Hokkaido</a></li>
+<li>Tateyama Kurobe Alpine Route: <a href="https://www.alpen-route.com/_wp/information/136893" target="_blank" rel="noopener">alpen-route.com (เปิด 15 เม.ย. 2026)</a></li>
+<li>ใบไม้แดงโจซังเคย์: <a href="https://koyo.walkerplus.com/detail/ar0101e12940/data.html" target="_blank" rel="noopener">Walkerplus 紅葉</a> · ลาเวนเดอร์ฟุราโนะ: <a href="https://livejapan.com/ja/in-hokkaido/in-pref-hokkaido/in-furano_biei_sounkyo/article-a1000089/" target="_blank" rel="noopener">LIVE JAPAN</a></li>
+</ul><p class="note">ช่วงดอกไม้บานและใบไม้แดงเป็นช่วง "ปกติ" ของแต่ละที่ ปีจริงเลื่อนได้ตามอากาศ ก่อนจองให้ดูพยากรณ์ล่าสุดของปีนั้นอีกครั้ง · ทำเมื่อ 5 ธ.ค. 2026</p></section>
+<footer>ทำต่อจากทริปญี่ปุ่น 26 พ.ย.–5 ธ.ค. 2026</footer></div>
+<nav class="tabs" aria-label="หน้า"><a href="index.html"><span class="i" aria-hidden="true">🍜</span>ร้าน</a><a href="days.html"><span class="i" aria-hidden="true">🗓</span>แผน</a><a href="train.html"><span class="i" aria-hidden="true">🚃</span>รถไฟ</a><a href="info.html"><span class="i" aria-hidden="true">🧳</span>ข้อมูล</a><a href="expenses.html"><span class="i" aria-hidden="true">💴</span>ค่าใช้จ่าย</a><a href="packing.html"><span class="i" aria-hidden="true">✅</span>เตรียมของ</a><a href="nihongo.html"><span class="i" aria-hidden="true">🗣</span>ภาษา</a><a href="next.html" aria-current="page"><span class="i" aria-hidden="true">🗾</span>ทริปหน้า</a></nav><script>(function(){var t=document.querySelector('.tabs'),a=t&&t.querySelector('a[aria-current]');if(t&&a&&t.scrollWidth>t.clientWidth)t.scrollLeft=a.offsetLeft-(t.clientWidth-a.offsetWidth)/2;})();</script>
+</body>
+</html>

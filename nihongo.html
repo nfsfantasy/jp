@@ -145,6 +145,7 @@ body::before{display:none!important}
 .qz .st{color:var(--muted);font-size:13px}
 .qz .fb{margin-top:10px;min-height:22px;font-weight:600}
 </style>
+<style>@media (max-width:640px){.tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto;min-width:62px}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -281,6 +282,6 @@ function quiz(){const l=S.lv,ps=L[l].p.map((p,i)=>i).sort(()=>Math.random()-.5).
 render();
 </script>
 
-<nav class="tabs" aria-label="หน้า"><a href="index.html"><span class="i" aria-hidden="true">🍜</span>ร้านเด็ด</a><a href="days.html"><span class="i" aria-hidden="true">🗓</span>แผนรายวัน</a><a href="info.html"><span class="i" aria-hidden="true">🧳</span>ข้อมูล</a><a href="expenses.html"><span class="i" aria-hidden="true">💴</span>ค่าใช้จ่าย</a><a href="packing.html"><span class="i" aria-hidden="true">✅</span>เตรียมของ</a><a href="nihongo.html" aria-current="page"><span class="i" aria-hidden="true">🗣</span>ภาษา</a></nav>
+<nav class="tabs" aria-label="หน้า"><a href="index.html"><span class="i" aria-hidden="true">🍜</span>ร้าน</a><a href="days.html"><span class="i" aria-hidden="true">🗓</span>แผน</a><a href="train.html"><span class="i" aria-hidden="true">🚃</span>รถไฟ</a><a href="info.html"><span class="i" aria-hidden="true">🧳</span>ข้อมูล</a><a href="expenses.html"><span class="i" aria-hidden="true">💴</span>ค่าใช้จ่าย</a><a href="packing.html"><span class="i" aria-hidden="true">✅</span>เตรียมของ</a><a href="nihongo.html" aria-current="page"><span class="i" aria-hidden="true">🗣</span>ภาษา</a><a href="next.html"><span class="i" aria-hidden="true">🗾</span>ทริปหน้า</a></nav><script>(function(){var t=document.querySelector('.tabs'),a=t&&t.querySelector('a[aria-current]');if(t&&a&&t.scrollWidth>t.clientWidth)t.scrollLeft=a.offsetLeft-(t.clientWidth-a.offsetWidth)/2;})();</script>
 </body>
 </html>
